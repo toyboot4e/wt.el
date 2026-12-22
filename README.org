@@ -1,0 +1,37 @@
+* wt.el
+
+Work on many git worktrees in one Emacs, with a tab of =tab-bar-mode= for each.
+
+- =M-x wt-sidebar= toggles a sidebar of the projects with open buffers, with all the worktrees of the current one.
+- =M-x wt-dashboard= picks a worktree with [[https://github.com/minad/consult][consult]], and the preview key
+  shows its last buffer.
+- =M-x wt-claude= shows Claude Code of the current worktree in a [[https://github.com/dakra/ghostel][ghostel]] terminal, starting it if
+  there is none.
+
+In the sidebar, =RET= goes to a worktree and stays in the sidebar, or enters the current one.  =h= and =l= move between
+projects, =c= shows Claude Code, =q= goes back and =g= refreshes, which is =gr= with evil.
+
+** Install
+
+#+begin_src emacs-lisp
+(use-package wt
+  :vc (:url "https://github.com/toyboot4e/wt.el")
+  :commands (wt-sidebar wt-sidebar-focus wt-dashboard wt-claude))
+#+end_src
+
+=:vc= needs Emacs 30.  On Emacs 29, run =M-x package-vc-install= with the URL instead.
+
+** Marks of agents
+
+Rows show =●= for an agent that works, =✓= for one that has finished and =!= for one that waits.  Hooks of the agent
+have to tell, with one of the words =busy=, =done= and =wait=.
+
+- In tmux, set the pane option =@agent= to it.
+- For =wt-claude=, write it to the file that the environment variable =WT_AGENT_FILE= names, and delete the file
+  when the agent exits.
+
+** Changes and pull requests
+
+The dashboard also shows other repositories, the size of the changes, the age of the last commit and the pull request
+with its CI, if =wt-save-command= saves them.  [[https://github.com/toyboot4e/dotfiles/blob/main/bin/wt/pick.ts][pick.ts]]
+of my dotfiles does with =--save=.
