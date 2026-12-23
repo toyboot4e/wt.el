@@ -13,8 +13,6 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          # For hk's checks; not on PATH, so as not to shadow your own Emacs
-          emacs = pkgs.emacs-nox;
         in
         {
           default = pkgs.mkShell {
@@ -22,7 +20,6 @@
               pkgs.hk
               pkgs.pkl
             ];
-            HK_EMACS = "${emacs}/bin/emacs";
             shellHook = ''
               hk install >/dev/null
             '';

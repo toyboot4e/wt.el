@@ -16,7 +16,7 @@ projects, =c= shows Claude Code, =q= goes back and =g= refreshes, which is =gr= 
 #+begin_src emacs-lisp
 (use-package wt
   :vc (:url "https://github.com/toyboot4e/wt.el")
-  :commands (wt-sidebar wt-sidebar-focus wt-dashboard wt-claude))
+  :defer t)
 #+end_src
 
 =:vc= needs Emacs 30.  On Emacs 29, run =M-x package-vc-install= with the URL instead.
@@ -30,8 +30,27 @@ have to tell, with one of the words =busy=, =done= and =wait=.
 - For =wt-claude=, write it to the file that the environment variable =WT_AGENT_FILE= names, and delete the file
   when the agent exits.
 
-** Changes and pull requests
+** Other repositories, changes and pull requests
 
-The dashboard also shows other repositories, the size of the changes, the age of the last commit and the pull request
-with its CI, if =wt-save-command= saves them.  [[https://github.com/toyboot4e/dotfiles/blob/main/bin/wt/pick.ts][pick.ts]]
-of my dotfiles does with =--save=.
+The dashboard shows open projects, and more if a command of yours saves it.  Set =wt-save-command= to the command as a
+list of strings.  It runs in the background when the dashboard opens, for the next time, and writes two files to
+=$XDG_CACHE_HOME= or =~/.cache=.
+
+=wt-pick.json= has the main checkouts of other repositories to list, and the lines added and removed and the age of the
+last commit by worktree.
+
+#+begin_src json
+{
+  "repos": ["/src/other"],
+  "details": { "/src/project-ws/fix": { "added": 12, "removed": 3, "age": "2d" } }
+}
+#+end_src
+
+=wt-prs.json= has the pull requests by worktree.  =state= is =OPEN=, =MERGED= or =CLOSED=, and =ci= is =pass=, =fail= or
+=pending=, or left out.
+
+#+begin_src json
+{
+  "/src/project-ws/fix": { "branch": "fix", "number": 7, "state": "OPEN", "draft": false, "ci": "pass" }
+}
+#+end_src
